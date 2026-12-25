@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-pathologies"
+description = "Generate small video files with known defects, each with a JSON sidecar of the ffprobe facts it must show"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vinay Kumar" }]
+keywords = ["ffmpeg", "ffprobe", "fixtures", "testing", "video"]
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/vinay-tr/media-pathologies"
+Issues = "https://github.com/vinay-tr/media-pathologies/issues"
+
+[project.scripts]
+media-pathologies = "media_pathologies.cli:main"
+
+[tool.setuptools]
+packages = ["media_pathologies"]
+
+[tool.setuptools.dynamic]
+version = { attr = "media_pathologies.__version__" }
